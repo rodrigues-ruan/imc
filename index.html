@@ -1,0 +1,191 @@
+<!DOCTYPE html><!DOCTYPE html><!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora de IMC</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, sans-serif;
+    }
+
+    body{
+        background:linear-gradient(135deg,#4facfe,#00f2fe);
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        padding:20px;
+    }
+
+    .container{
+        background:#fff;
+        padding:30px;
+        border-radius:15px;
+        box-shadow:0 4px 15px rgba(0,0,0,0.2);
+        width:100%;
+        max-width:400px;
+        text-align:center;
+    }
+
+    h1{
+        margin-bottom:20px;
+        color:#333;
+    }
+
+    .input-group{
+        margin-bottom:15px;
+        text-align:left;
+    }
+
+    label{
+        display:block;
+        margin-bottom:5px;
+        color:#555;
+        font-weight:bold;
+    }
+
+    input{
+        width:100%;
+        padding:10px;
+        border:2px solid #ddd;
+        border-radius:8px;
+        font-size:16px;
+    }
+
+    button{
+        width:100%;
+        padding:12px;
+        border:none;
+        border-radius:8px;
+        font-size:16px;
+        cursor:pointer;
+        transition:0.3s;
+        color:white;
+        font-weight:bold;
+    }
+
+    .btn-imc{
+        background:#4facfe;
+    }
+
+    .btn-imc:hover{
+        background:#2f8ef5;
+    }
+
+    .btn-whatsapp{
+        background:#25D366;
+        margin-top:10px;
+    }
+
+    .btn-whatsapp:hover{
+        background:#1ebe5d;
+    }
+
+    #resultado{
+        margin-top:20px;
+        padding:15px;
+        border-radius:8px;
+        background:#f5f5f5;
+        color:#333;
+        font-weight:bold;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Calculadora de IMC</h1>
+
+    <div class="input-group">
+        <label for="peso">Peso (kg)</label>
+        <input type="number" id="peso" placeholder="Ex: 70">
+    </div>
+
+    <div class="input-group">
+        <label for="altura">Altura (m)</label>
+        <input type="number" id="altura" step="0.01" placeholder="Ex: 1.75">
+    </div>
+
+    <button class="btn-imc" onclick="calcularIMC()">
+        Calcular IMC
+    </button>
+
+    <div id="resultado">
+        Informe seu peso e altura.
+    </div>
+
+    <div class="input-group" style="margin-top:20px;">
+        <label for="whatsapp">Seu WhatsApp (DDD + Número)</label>
+        <input type="text" id="whatsapp" placeholder="Ex: 22999999999">
+    </div>
+
+    <button class="btn-whatsapp" onclick="abrirWhatsApp()">
+        📱 Enviar Resultado para WhatsApp
+    </button>
+</div>
+
+<script>
+let ultimoIMC = null;
+let ultimaClassificacao = "";
+
+function calcularIMC() {
+    let peso = parseFloat(document.getElementById("peso").value);
+    let altura = parseFloat(document.getElementById("altura").value);
+
+    if (!peso || !altura || peso <= 0 || altura <= 0) {
+        document.getElementById("resultado").innerHTML =
+            "Por favor, informe valores válidos.";
+        return;
+    }
+
+    ultimoIMC = peso / (altura * altura);
+
+    if (ultimoIMC < 18.5) {
+        ultimaClassificacao = "Abaixo do peso";
+    } else if (ultimoIMC < 25) {
+        ultimaClassificacao = "Peso normal";
+    } else if (ultimoIMC < 30) {
+        ultimaClassificacao = "Sobrepeso";
+    } else if (ultimoIMC < 35) {
+        ultimaClassificacao = "Obesidade Grau I";
+    } else if (ultimoIMC < 40) {
+        ultimaClassificacao = "Obesidade Grau II";
+    } else {
+        ultimaClassificacao = "Obesidade Grau III";
+    }
+
+    document.getElementById("resultado").innerHTML =
+        `IMC: ${ultimoIMC.toFixed(2)}<br>Classificação: ${ultimaClassificacao}`;
+}
+
+function abrirWhatsApp() {
+    let numero = document.getElementById("whatsapp").value.trim();
+
+    if (!numero) {
+        alert("Digite um número de WhatsApp.");
+        return;
+    }
+
+    if (ultimoIMC === null) {
+        alert("Calcule o IMC primeiro.");
+        return;
+    }
+
+    let mensagem = encodeURIComponent(
+        `Olá! Meu resultado de IMC foi:\n\nIMC: ${ultimoIMC.toFixed(2)}\nClassificação: ${ultimaClassificacao}`
+    );
+
+    window.open(
+        `https://wa.me/55${numero}?text=${mensagem}`,
+        "_blank"
+    );
+}
+</script>
+
+</body>
+</html>
